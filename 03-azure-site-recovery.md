@@ -37,8 +37,8 @@ flowchart LR
         HV["Hyper-V"]
     end
     subgraph ASR["Azure Site Recovery"]
-        CONF["Configuration Server\n(on-prem VMware/Physical)"]
-        PROC["Process Server\n(cache + compress + send)"]
+        APPL["ASR Replication Appliance\n(on-prem VMware/Physical — modernized)"]
+        PROC["Process Server role\n(cache + compress + send)"]
         MOB["Mobility Service\n(agent on each source VM)"]
     end
     subgraph Target["Target (Azure — Secondary Region)"]
@@ -57,13 +57,16 @@ flowchart LR
 
 | Scenario | Source | Target | Notes |
 |----------|--------|--------|-------|
-| **Azure to Azure** | Azure VMs (any region) | Different Azure region | Most common — intra-cloud DR |
-| **VMware to Azure** | On-prem VMware vSphere | Azure | Requires Configuration Server + Mobility Service |
-| **Physical to Azure** | On-prem Windows/Linux servers | Azure | Same agent stack as VMware |
+| **Azure to Azure (region to region)** | Azure VMs (any region) | Different Azure region | Most common — intra-cloud DR |
+| **Azure zone to zone** | Azure VMs in one Availability Zone | Another zone in the **same region** | For regions where cross-region DR is undesirable (e.g. data residency); doesn't protect against a full regional outage |
+| **VMware to Azure** | On-prem VMware vSphere | Azure | **ASR replication appliance (modernized)** + Mobility Service |
+| **Physical to Azure** | On-prem Windows/Linux servers | Azure | Same stack as VMware (replication appliance + Mobility Service) |
 | **Hyper-V to Azure** | On-prem Hyper-V (with VMM or standalone) | Azure | Uses Azure Site Recovery Provider + agent |
 | **Hyper-V to Hyper-V** | On-prem Hyper-V | Secondary on-prem site | Requires VMM |
 
-> ⚠️ **Exam Caveat — Azure-to-Azure ASR:** For Azure VMs, the Mobility Service is automatically installed — no manual agent configuration needed. The vault must be in a **third region** (not source or target) to avoid the vault itself being affected by a regional outage. However, most exam questions accept that the vault is in the target region for simplicity.
+> ⚠️ **Exam Caveat — Azure-to-Azure ASR:** For Azure VMs, the Mobility Service extension is installed automatically, so you don't configure an agent by hand. The Recovery Services vault can be in **any region except the source region**, and it's usually in the **target** region. That way, an outage in the source region doesn't take out the vault you need for failover. The one exception is **zone-to-zone** DR, where the vault is in the same region. The vault holds **metadata only**; the replicated data is in managed disks in the target region.
+
+> ⚠️ **Exam Caveat — Classic VMware/Physical Architecture Retired:** The **classic** VMware/physical-to-Azure stack (**Configuration Server**, separate Process Server and Master Target Server) was **retired in March 2026**. New and existing protections use the **modernized** experience with the **ASR replication appliance**. If an exam answer mentions a "Configuration Server", treat it as legacy.
 
 ---
 
@@ -78,14 +81,22 @@ flowchart LR
 | **Cache Storage Account** | Temporary staging in the source region before transfer to target |
 | **Replica Managed Disks** | Target disks kept in sync — powered off until failover |
 
-### VMware/Physical to Azure (on-premises components required)
+### VMware/Physical to Azure (modernized — on-premises components required)
 
 | Component | Role |
 |-----------|------|
-| **Configuration Server** | On-prem Windows Server 2016 VM; orchestrates replication; hosts Process Server by default |
-| **Process Server** | Receives data from Mobility Service, caches, compresses, encrypts, sends to Azure |
-| **Mobility Service** | Agent installed on every source VM/physical server being replicated |
-| **Master Target Server** | Used during failback — receives data from Azure to on-prem |
+| **ASR replication appliance** | On-premises appliance (deployed from an OVA or a script). Discovers machines, orchestrates replication, and hosts the **process server** role. You can add appliances to scale out and for high availability |
+| **Process server (on the appliance)** | Receives data from the Mobility Service, then caches, compresses and encrypts it and sends it to Azure |
+| **Mobility Service** | Agent installed on every source VM or physical server being replicated |
+| **Failback** | Uses an on-premises replication appliance to receive data from Azure during re-protect / failback |
+
+### Hyper-V to Azure
+
+| Component | Role |
+|-----------|------|
+| **Azure Site Recovery Provider** | Installed on each Hyper-V host (or on the VMM server); orchestrates replication |
+| **Recovery Services agent** | Installed on each Hyper-V host; replicates data to Azure |
+| **No agent inside the VMs** | Hyper-V replication works at the host level |
 
 ---
 
@@ -94,15 +105,15 @@ flowchart LR
 | Workload | Typical RPO | Typical RTO |
 |----------|------------|------------|
 | Azure VM (Azure-to-Azure) | **Seconds** (crash-consistent) / ~60 min (app-consistent) | **Minutes** (pre-replicated disks) |
-| VMware VM to Azure | ~15 seconds (crash-consistent) | Minutes to ~2 hours |
-| Hyper-V to Azure | ~30 seconds | Minutes to ~2 hours |
+| VMware / physical to Azure | Near-continuous replication; crash-consistent points every 5 min | Minutes to ~2 hours |
+| Hyper-V to Azure | Replication frequency 30 seconds / 5 minutes | Minutes to ~2 hours |
 
 ### Recovery Point Types
 
 | Type | Description | Frequency |
 |------|-------------|-----------|
-| **Crash-consistent** | Captures disk state at a point in time — like pulling the power cord | Every 5 minutes (default) |
-| **App-consistent** | Uses VSS/pre/post scripts to quiesce the application before snapshot | Configurable (every 1–12 hours) |
+| **Crash-consistent** | Captures disk state at a point in time — like pulling the power cord | Every **5 minutes** (fixed) |
+| **App-consistent** | Uses VSS/pre/post scripts to quiesce the application before snapshot | **Off by default**; when enabled, at least every **1 hour** |
 
 > ⚠️ **Exam Caveat — App-Consistent vs Crash-Consistent:** For databases (SQL Server, Oracle), **app-consistent snapshots** are required to guarantee a clean recovery without transaction log replay errors. Crash-consistent snapshots may leave databases in an inconsistent state requiring manual recovery.
 
@@ -118,7 +129,7 @@ A **Recovery Plan** defines the **order and actions** for failing over a multi-t
 | **Boot order** | Group 1 boots first (e.g., domain controllers), Group 2 next (e.g., app servers), Group 3 last (e.g., web front-ends) |
 | **Azure Automation runbooks** | Custom scripts injected between groups — e.g., update DNS, reconfigure load balancer |
 | **Manual actions** | Pause the plan for human intervention steps |
-| **Max machines per plan** | 100 VMs |
+| **Max machines per plan** | 100 protected instances |
 
 > ⚠️ **Exam Caveat — Recovery Plans for Multi-Tier Apps:** If the scenario involves a multi-tier application (domain controller → app server → web tier) that must fail over in a specific sequence, the answer is a **Recovery Plan** with ordered groups and optional runbook automation — not individual VM failovers.
 
@@ -138,12 +149,14 @@ A **Recovery Plan** defines the **order and actions** for failing over a multi-t
 
 ## Replication Policy
 
+Defaults for the Azure-to-Azure replication policy:
+
 | Setting | Default | Notes |
 |---------|---------|-------|
-| **RPO threshold** | 60 minutes | Alert triggers if RPO exceeds this |
-| **Recovery point retention** | 24 hours | How long recovery points are kept |
-| **App-consistent snapshot frequency** | 4 hours | Frequency of application-quiesced snapshots |
-| **Multi-VM consistency** | Off by default | Enable for clustered workloads (performance impact) |
+| **Recovery point retention** | **1 day** | Configurable up to **15 days** |
+| **Crash-consistent recovery points** | Every 5 minutes | Not configurable |
+| **App-consistent snapshot frequency** | **Off** | When on, the minimum interval is 1 hour |
+| **Multi-VM consistency** | Off by default | Turn it on for multi-tier or clustered workloads so they share recovery points (up to 16 VMs per replication group; performance impact) |
 
 ---
 
@@ -174,14 +187,16 @@ A **Recovery Plan** defines the **order and actions** for failing over a multi-t
 | Scenario | Answer |
 |----------|--------|
 | Keep Azure VMs running in secondary region during outage | **Azure Site Recovery** (Azure-to-Azure) |
-| Replicate on-premises VMware VMs to Azure | **ASR** with Configuration Server + Mobility Service |
+| Replicate on-premises VMware VMs to Azure | **ASR** with the **replication appliance (modernized)** + Mobility Service |
+| DR for Azure VMs without leaving the region (data residency) | **ASR zone-to-zone** disaster recovery |
+| Where to create the vault for Azure-to-Azure DR | Any region **except the source** (typically the target region) |
 | Test DR without affecting production | **Test Failover** (isolated VNet) |
 | Fail over a 3-tier app in the correct boot order | **Recovery Plan** with ordered groups |
 | Execute DNS update script during failover | **Recovery Plan + Azure Automation Runbook** |
-| Achieve RPO < 15 seconds for VMware workloads | **ASR** (default crash-consistent interval ~15 sec) |
 | Require app-consistent recovery for SQL Server | Enable **app-consistent snapshots** in replication policy |
 | Recover from accidental file deletion (not outage) | **Azure Backup** (not ASR — ASR is for outage DR) |
-| Fail back VMware VMs from Azure to on-premises | **ASR Failback** via Master Target Server |
+| Fail back VMware VMs from Azure to on-premises | **Re-protect + failback** through an on-premises replication appliance |
+| Keep 7 days of recovery points for Azure VM DR | Increase **recovery point retention** (default 1 day, max 15 days) |
 
 ---
 
