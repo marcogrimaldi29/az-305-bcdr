@@ -278,7 +278,3 @@ The study guide lists *"Recommend a high availability solution for relational da
 | SQL Server on VMs needs HA across zones | **Always On availability group** across Availability Zones |
 | Blob data must survive zone **and** region failures, readable in the secondary | **RA-GZRS** |
 | Globally distributed JSON data, writes in every region | **Cosmos DB multi-region writes** |
-
----
-
-[← Back to Home](/az-305-bcdr/) | [02 — Azure Backup →](/az-305-bcdr/02-azure-backup/)

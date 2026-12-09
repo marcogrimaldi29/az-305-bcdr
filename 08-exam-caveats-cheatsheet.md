@@ -384,7 +384,3 @@ Before sitting the exam, verify you can answer these without hesitation:
 - [ ] When would you choose Storage Mover, File Sync, Data Box or AzCopy?
 - [ ] When should you use Traffic Manager vs Azure Front Door?
 - [ ] What is an Azure Landing Zone and when should it be deployed?
-
----
-
-[← 07 — Feature Comparison](/az-305-bcdr/07-feature-comparison/) | [Back to Home →](/az-305-bcdr/) 

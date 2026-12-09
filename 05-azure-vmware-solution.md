@@ -221,7 +221,3 @@ A vSAN stretched cluster spans **two Availability Zones**, with a Microsoft-mana
 | Add external storage to AVS beyond vSAN | **Azure NetApp Files** (NFS datastore) |
 | Apply Azure Policy to VMs running in AVS | **Azure Arc** (Arc-enabled servers) |
 | VMware-dependent app cannot be refactored | **AVS** (not standard Azure VM migration) |
-
----
-
-[← 04 - Azure Migrate](/az-305-bcdr/04-azure-migrate/) | [06 — Migration Strategies →](/az-305-bcdr/06-migration-strategies/) 
