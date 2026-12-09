@@ -187,7 +187,3 @@ flowchart LR
 | Azure Database for PostgreSQL / MySQL (Flexible Server) | **Backup Vault** |
 | Azure SQL Database / SQL MI | Neither — built-in automated backups (PITR + LTR) |
 | Azure Cosmos DB | Neither — built-in periodic or continuous backup |
-
----
-
-[← 06 — Migration Strategies](/az-305-bcdr/06-migration-strategies/) | [08 — Exam Caveats & Cheatsheet →](/az-305-bcdr/08-exam-caveats-cheatsheet/) 

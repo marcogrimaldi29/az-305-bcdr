@@ -197,7 +197,3 @@ Defaults for the Azure-to-Azure replication policy:
 | Recover from accidental file deletion (not outage) | **Azure Backup** (not ASR — ASR is for outage DR) |
 | Fail back VMware VMs from Azure to on-premises | **Re-protect + failback** through an on-premises replication appliance |
 | Keep 7 days of recovery points for Azure VM DR | Increase **recovery point retention** (default 1 day, max 15 days) |
-
----
-
-[← 02 - Azure Backup](/az-305-bcdr/02-azure-backup/) | [04 — Azure Migrate →](/az-305-bcdr/04-azure-migrate/) 

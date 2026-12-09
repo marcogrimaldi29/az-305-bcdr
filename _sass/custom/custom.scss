@@ -125,6 +125,111 @@ body .support-actions a.support-star:hover { border-color: #34d399; color: #d1fa
 body .support-actions a.support-linkedin       { background: #0a66c2; border-color: #0a66c2; color: #ffffff; }
 body .support-actions a.support-linkedin:hover { background: #1275d1; border-color: #1275d1; color: #ffffff; }
 
+// ── Section 9: Back to top ────────────────────────────────────────────
+// Rendered by _includes/back_to_top.html after the footer banners, as a
+// full-width button in the same style as "Star the repo on GitHub". On
+// #071e10 the #d1fae5 text is 15.4:1.
+body .main-content a.back-to-top {
+  display:         flex;
+  justify-content: center;
+  align-items:     center;
+  min-height:      2.25rem;
+  margin:          0 0 1rem;
+  padding:         0.375rem 0.875rem;
+  background:      #071e10;
+  border:          1px solid #12391f;
+  border-radius:   0.4rem;
+  color:           #d1fae5;
+  font-size:       0.875rem;
+  font-weight:     600;
+  text-decoration: none;
+  transition:      border-color 0.15s, transform 0.15s;
+}
+
+body .main-content a.back-to-top:hover {
+  border-color:    #34d399;
+  color:           #d1fae5;
+  text-decoration: none;
+  transform:       translateY(-1px);
+}
+
+// ── Section 10: Previous / next page ──────────────────────────────────
+// Rendered by _includes/page_nav.html at the top of the footer: two buttons
+// in the Back to top style, side by side, stacking on narrow screens. On
+// #071e10 the #34d399 label is 9.1:1 and the #d1fae5 title is 15.4:1.
+body .main-content .page-nav {
+  display:   flex;
+  flex-wrap: wrap;
+  gap:       0.75rem;
+  margin:    0 0 0.75rem;
+}
+
+body .main-content a.page-nav-link {
+  display:         flex;
+  flex:            1 1 14rem;
+  flex-direction:  column;
+  justify-content: center;
+  gap:             0.125rem;
+  min-height:      3.25rem;
+  padding:         0.5rem 0.875rem;
+  background:      #071e10;
+  border:          1px solid #12391f;
+  border-radius:   0.4rem;
+  color:           #d1fae5;
+  text-decoration: none;
+  transition:      border-color 0.15s, transform 0.15s;
+}
+
+body .main-content a.page-nav-link:hover {
+  border-color:    #34d399;
+  color:           #d1fae5;
+  text-decoration: none;
+  transform:       translateY(-1px);
+}
+
+body .main-content a.page-nav-next {
+  align-items: flex-end;
+  text-align:  right;
+}
+
+// On its own (the home page has no previous page), Next keeps to the right
+// half instead of stretching across.
+body .main-content a.page-nav-next:only-child {
+  flex:        0 1 calc(50% - 0.375rem);
+  min-width:   min(100%, 14rem);
+  margin-left: auto;
+}
+
+body .main-content .page-nav-label {
+  color:          #34d399;
+  font-size:      0.8125rem;
+  font-weight:    600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+body .main-content .page-nav-title {
+  font-size:   0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+// ── Section 11: Focus outlines ────────────────────────────────────────
+// 2.4.7 / 1.4.11: a solid outline in the link colour, 7.8:1 on the page
+// (#27262b) and 10.0:1 on the sidebar.
+body .main-content a.back-to-top:focus-visible,
+body .main-content a.page-nav-link:focus-visible {
+  outline:        2px solid #34d399;
+  outline-offset: 2px;
+}
+
+// ── Section 12: Footer credit line ────────────────────────────────────
+// 1.4.3: the theme's text-grey-dk-100 (#5c5962) is 2.2:1 on the page
+// (#27262b); #a3a0a8 is 5.8:1. Class set in _includes/footer_custom.html.
+body .site-credit {
+  color: #a3a0a8;
+}
+
 // ══════════════════════════════════════════════════════════════════════
 // STRUCTURAL RULES — identical across all repos
 // ══════════════════════════════════════════════════════════════════════

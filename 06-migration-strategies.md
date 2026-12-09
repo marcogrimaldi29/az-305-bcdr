@@ -217,7 +217,3 @@ flowchart TD
 | Copy 200 GB of blobs between storage accounts with a script | **AzCopy** |
 | Reduce cost for predictable post-migration VMs | **Reserved Instances + Azure Hybrid Benefit** |
 | Assess which workloads to migrate, retire, or retain | **Azure Migrate** digital estate assessment |
-
----
-
-[← 05 - Azure VMware Solution](/az-305-bcdr/05-azure-vmware-solution/) | [07 — Feature Comparison →](/az-305-bcdr/07-feature-comparison/) 

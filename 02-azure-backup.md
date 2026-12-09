@@ -298,7 +298,3 @@ Azure Backup has **three** built-in roles:
 | Restore VM in the secondary region after a regional outage, or for a DR drill | **Cross-Region Restore** (GRS vault, on demand) |
 | Enforce mandatory backup across all subscriptions | **Azure Policy**, monitored in **Business Continuity Center** |
 | Change vault redundancy after items are protected | ❌ Not possible — plan before protecting items |
-
----
-
-[← 01 - High Availability Design](/az-305-bcdr/01-high-availability/) | [03 — Azure Site Recovery →](/az-305-bcdr/03-azure-site-recovery/)

@@ -212,7 +212,3 @@ DMS is a fully managed service for **database migrations**. You use it from the 
 | Migrate IIS web apps to Azure App Service | **Azure Migrate web app migration** / App Service Migration Assistant |
 | Migrate 5,000 VMware VMs at scale | **Azure Migrate** + agentless replication (waves of up to 500 concurrent VMs) |
 | Migrate Hyper-V VMs — what to install? | **ASR provider + Recovery Services agent** on each Hyper-V host |
-
----
-
-[← 03 - Azure Site Recovery](/az-305-bcdr/03-azure-site-recovery/) | [05 — Azure VMware Solution →](/az-305-bcdr/05-azure-vmware-solution/)

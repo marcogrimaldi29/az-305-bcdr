@@ -163,7 +163,7 @@
   /* ── Print styles ────────────────────────────────────── */
   @media print {
     .side-bar, .site-header, .site-footer,
-    .main-header, #back-to-top { display: none !important; }
+    .main-header, #back-to-top, .page-nav { display: none !important; }
     .main-content-wrap { max-width: 100% !important; }
     .main-content { font-size: 10pt; }
     .mermaid svg  { max-width: 100%; }
@@ -252,6 +252,34 @@
     document.addEventListener("DOMContentLoaded", applyLinkTargets);
   } else {
     applyLinkTargets();
+  }
+})();
+</script>
+
+<!-- ── Task-list checkboxes (WCAG 4.1.2) ──────────────────
+  Kramdown draws "- [ ]" items as checkboxes with no name, so each
+  one is labelled with its item's text (nested lists left out).
+───────────────────────────────────────────────────────── -->
+<script>
+(function () {
+  function labelChecklists() {
+    document.querySelectorAll("input.task-list-item-checkbox").forEach(function (box) {
+      var item = box.closest("li");
+      if (!item) { return; }
+      var text = "";
+      item.childNodes.forEach(function (n) {
+        if (n.nodeType === 3 || (n.nodeType === 1 && !/^(UL|OL)$/.test(n.tagName))) {
+          text += n.textContent;
+        }
+      });
+      box.setAttribute("aria-label", text.replace(/\s+/g, " ").trim());
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", labelChecklists);
+  } else {
+    labelChecklists();
   }
 })();
 </script>
