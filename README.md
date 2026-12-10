@@ -51,7 +51,7 @@ This deep dive is hosted on **GitHub Pages** and published as a searchable websi
 
 👉 **[🥽 AZ-305: Migration, HA & BCDR — Deep Dive](https://marcogrimaldi29.com/az-305-bcdr/)**
 
-The site includes full-text search, Mermaid diagram rendering, and mobile-friendly navigation.
+The site includes full-text search, Mermaid diagram rendering, and mobile-friendly navigation, and it aims for WCAG 2.2 AA, as the [accessibility statement](.github/ACCESSIBILITY.md) explains.
 
 These notes are designed to be a structured, exam-focused summary of the most important concepts and services baseds on the official [Microsoft AZ-305 Study Guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305) and its criteria.
 

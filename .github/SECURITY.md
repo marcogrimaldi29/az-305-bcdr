@@ -42,7 +42,7 @@ If you can't use GitHub, send me a private message on [LinkedIn](https://www.lin
 - **A vulnerability in Jekyll, Just the Docs, Mermaid, Lunr or another dependency itself.** Report it to that project. If this repo uses an affected version, let me know as well.
 - **HTTP response headers set by GitHub Pages.** The repo can't change them.
 - **Automated scanner output** with no demonstrated impact on this site.
-- **An insecure recommendation in the notes**, such as a design that turns soft delete off, or a backup role with more permissions than the scenario needs. That's a content issue, so it's welcome as a public issue — see the [contributing guide](CONTRIBUTING.md).
+- **An insecure recommendation in the notes**, such as a design that turns soft delete off, or a backup role with more permissions than the scenario needs. That's a content issue, so it's welcome as a public issue — see the [contributing guide](https://github.com/marcogrimaldi29/az-305-bcdr/blob/main/.github/CONTRIBUTING.md).
 
 ## ⏱️ What to Expect
 
