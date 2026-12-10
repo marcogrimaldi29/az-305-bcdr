@@ -284,6 +284,230 @@
 })();
 </script>
 
+<!-- ── Tables and code that scroll sideways (WCAG 2.1.1) ───
+  On narrow screens, wide tables scroll sideways. While one does, it can
+  take keyboard focus, so the arrow keys scroll it, and it is named after
+  the heading above it (it keeps its table role). When it no longer
+  overflows, the attributes come off again, so there are no extra Tab
+  stops. The theme already makes every code block focusable, so each one
+  is also given a role and a numbered name.
+───────────────────────────────────────────────────────── -->
+<script>
+(function () {
+  function headingBefore(el) {
+    var node = el;
+    while (node && node !== document.body) {
+      var prev = node.previousElementSibling;
+      while (prev) {
+        if (/^H[1-6]$/.test(prev.tagName)) { return prev; }
+        var inner = prev.querySelectorAll("h1, h2, h3, h4, h5, h6");
+        if (inner.length) { return inner[inner.length - 1]; }
+        prev = prev.previousElementSibling;
+      }
+      node = node.parentElement;
+    }
+    return null;
+  }
+
+  function headingText(h) {
+    var copy = h.cloneNode(true);
+    copy.querySelectorAll(".anchor-heading").forEach(function (a) { a.remove(); });
+    return copy.textContent.replace(/\s+/g, " ").trim();
+  }
+
+  function sync(el) {
+    var scrolls = el.scrollWidth > el.clientWidth + 1;
+    if (scrolls && !el.hasAttribute("data-scroll-region")) {
+      var h = headingBefore(el);
+      el.setAttribute("data-scroll-region", "");
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("aria-label", h ? "Table: " + headingText(h) : "Table");
+    } else if (!scrolls && el.hasAttribute("data-scroll-region")) {
+      el.removeAttribute("data-scroll-region");
+      el.removeAttribute("tabindex");
+      el.removeAttribute("aria-label");
+    }
+  }
+
+  function initScrollRegions() {
+    // Numbered, so each region has its own name.
+    document.querySelectorAll(".main-content div.highlight").forEach(function (code, i) {
+      code.setAttribute("role", "region");
+      code.setAttribute("aria-label", "Code block " + (i + 1));
+    });
+
+    var els = document.querySelectorAll(".main-content table");
+    if (!els.length) { return; }
+    function syncAll() { els.forEach(sync); }
+    syncAll();
+    window.addEventListener("load", syncAll);
+    if ("ResizeObserver" in window) {
+      var ro = new ResizeObserver(function (entries) {
+        entries.forEach(function (entry) { sync(entry.target); });
+      });
+      els.forEach(function (el) { ro.observe(el); });
+    } else {
+      window.addEventListener("resize", syncAll);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initScrollRegions);
+  } else {
+    initScrollRegions();
+  }
+})();
+</script>
+
+<!-- ── Diagram names (WCAG 1.1.1) ──────────────────────────
+  Each Mermaid diagram is followed in the page by a one-line caption
+  ({: .diagram-caption}). Once Mermaid has drawn the SVG, the SVG is
+  named after that caption, so a screen reader announces what it shows.
+───────────────────────────────────────────────────────── -->
+<script>
+(function () {
+  var count = 0;
+
+  function nameDiagrams() {
+    document.querySelectorAll("code.language-mermaid svg:not([aria-labelledby])").forEach(function (svg) {
+      var el = svg.closest("pre");
+      for (var i = 0; el && i < 3; i++) {
+        var next = el.nextElementSibling;
+        if (next && next.classList.contains("diagram-caption")) {
+          if (!next.id) { next.id = "diagram-caption-" + (++count); }
+          svg.setAttribute("aria-labelledby", next.id);
+          return;
+        }
+        el = el.parentElement;
+      }
+    });
+  }
+
+  function init() {
+    nameDiagrams();
+    // Mermaid draws after the page loads, so watch for the SVGs.
+    new MutationObserver(nameDiagrams).observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+<!-- ── Search results for screen readers (WCAG 4.1.2 / 4.1.3)
+  The theme's search moves a highlight through the results with the arrow
+  keys and opens it with Enter, but exposes neither to assistive
+  technology, and "No results found" is shown without being announced.
+  This keeps the theme's own keyboard handling and adds the semantics:
+  the input is a combobox, the results a listbox whose options are the
+  result links themselves (out of the Tab order, reached with the arrow
+  keys), aria-activedescendant follows the highlight, and a status
+  region announces the number of results.
+───────────────────────────────────────────────────────── -->
+<script>
+(function () {
+  function init() {
+    var input = document.getElementById("search-input");
+    var results = document.getElementById("search-results");
+    if (!input || !results) { return; }
+
+    var status = document.createElement("div");
+    status.id = "search-status";
+    status.className = "sr-only";
+    status.setAttribute("role", "status");
+    input.parentNode.insertBefore(status, input.nextSibling);
+
+    // With the options out of the Tab order, Chrome would make the
+    // scrolling results box itself focusable, and the theme closes search
+    // when focus moves there, so keep it out of the Tab order too.
+    results.setAttribute("tabindex", "-1");
+
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-autocomplete", "list");
+    input.setAttribute("aria-controls", "search-results");
+    input.setAttribute("aria-expanded", "false");
+
+    var n = 0;
+    var timer;
+
+    function announce() {
+      var text = "";
+      if (input.value.trim() !== "") {
+        var found = results.querySelectorAll(".search-result").length;
+        if (results.querySelector(".search-no-result")) {
+          text = "No results found";
+        } else if (found) {
+          text = found + (found === 1 ? " result" : " results");
+        }
+      }
+      if (status.textContent !== text) { status.textContent = text; }
+    }
+
+    function syncExpanded() {
+      var open = document.documentElement.classList.contains("search-active") &&
+        results.querySelector(".search-result") !== null;
+      input.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    function syncActive() {
+      var active = results.querySelector(".search-result.active");
+      results.querySelectorAll(".search-result[role='option']").forEach(function (a) {
+        a.setAttribute("aria-selected", a === active ? "true" : "false");
+      });
+      if (active) {
+        input.setAttribute("aria-activedescendant", active.id);
+        active.scrollIntoView({ block: "nearest" });
+      } else {
+        input.removeAttribute("aria-activedescendant");
+      }
+    }
+
+    function decorate() {
+      var list = results.querySelector(".search-results-list");
+      if (list && !list.hasAttribute("role")) {
+        list.id = "search-results-list";
+        list.setAttribute("role", "listbox");
+        list.setAttribute("aria-label", "Search results");
+        input.setAttribute("aria-controls", list.id);
+      }
+      // Each option keeps its visible text as its name (WCAG 2.5.3).
+      results.querySelectorAll(".search-result:not([role])").forEach(function (a) {
+        a.parentElement.setAttribute("role", "presentation");
+        a.id = "search-result-" + (++n);
+        a.setAttribute("role", "option");
+        a.setAttribute("tabindex", "-1");
+      });
+      syncActive();
+      syncExpanded();
+      clearTimeout(timer);
+      timer = setTimeout(announce, 400);
+    }
+
+    new MutationObserver(function (mutations) {
+      var structural = mutations.some(function (m) { return m.type === "childList"; });
+      if (structural) { decorate(); } else { syncActive(); }
+    }).observe(results, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+
+    new MutationObserver(syncExpanded)
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+    input.addEventListener("input", function () {
+      clearTimeout(timer);
+      timer = setTimeout(announce, 400);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+
 <!-- Related to Umami -->
 <!-- Umami Analytics - GDPR-friendly / cookieless configuration --> 
 {%- if jekyll.environment == "production" -%}

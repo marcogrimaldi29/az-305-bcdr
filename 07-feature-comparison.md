@@ -45,6 +45,9 @@ flowchart LR
     SEV -->|Full region / data corruption| DR
 ```
 
+Diagram: a failure event calls for high availability when a single instance or zone fails, and for disaster recovery when a whole region fails or data is corrupted.
+{: .diagram-caption}
+
 | Dimension | HA | DR |
 |-----------|----|----|
 | **Trigger** | Hardware fault, zone outage | Full regional outage, ransomware, deletion |

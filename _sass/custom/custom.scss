@@ -230,6 +230,65 @@ body .site-credit {
   color: #a3a0a8;
 }
 
+// ── Section 13: Home page "Start Studying" button ─────────────────────
+// 1.4.3: Section 4's link colour turned the button text emerald, 3.4:1 on
+// the theme's #2b55c4 → #2448a7 gradient. White is 6.6:1 or more.
+body .main-content a.btn-primary,
+body .main-content a.btn-primary:hover,
+body .main-content a.btn-primary:focus {
+  color: #ffffff;
+}
+
+// ── Section 14: Search results ────────────────────────────────────────
+// 1.4.3: the theme draws the page name above each result in the link
+// colour at 50% opacity, 2.4:1 on #302d36. #a3a0a8 is 5.2:1 there and
+// 6.4:1 on the selected result (#201f23).
+body .search-result-doc,
+body .search-result-doc.search-result-doc-parent,
+body .search-result-doc-title {
+  color:   #a3a0a8;
+  opacity: 1;
+}
+
+// ── Section 15: Mermaid diagrams ──────────────────────────────────────
+// 1.4.11: Mermaid's default connectors are #333, 1.2:1 on the page. #808080
+// is 3.8:1 on the page and 3.9:1 on the subgraph fill (#ffffde) the lines
+// cross. !important because Mermaid scopes its own styles by the SVG's id.
+body .main-content code.language-mermaid svg .flowchart-link,
+body .main-content code.language-mermaid svg .edgePaths path {
+  stroke: #808080 !important;
+}
+
+body .main-content code.language-mermaid svg marker path {
+  stroke: #808080 !important;
+  fill:   #808080 !important;
+}
+
+// The one-line caption under each diagram, which also names it for screen
+// readers (see the diagram script in _includes/head_custom.html). 5.8:1.
+body .main-content .diagram-caption {
+  margin:     -0.5rem 0 1.5rem;
+  color:      #a3a0a8;
+  font-size:  0.875rem;
+  text-align: center;
+}
+
+// ── Section 16: Lists inside exam caveats ─────────────────────────────
+// The theme's bullets and step numbers (#959396) are 4.5:1 on the caveat
+// background (#253031). #a3a0a8 is 5.3:1.
+body .main-content blockquote li::before {
+  color: #a3a0a8;
+}
+
+// ── Section 17: Tables and code that scroll sideways ──────────────────
+// 2.1.1: a script in _includes/head_custom.html lets them take keyboard
+// focus while they overflow, so the arrow keys can scroll them.
+body .main-content table:focus-visible,
+body .main-content div.highlight:focus-visible {
+  outline:        2px solid #34d399;
+  outline-offset: 2px;
+}
+
 // ══════════════════════════════════════════════════════════════════════
 // STRUCTURAL RULES — identical across all repos
 // ══════════════════════════════════════════════════════════════════════

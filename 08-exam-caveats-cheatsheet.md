@@ -298,6 +298,9 @@ flowchart TD
     C -->|"IIS web apps"| APPSVC["App Service\nMigration Assistant"]
 ```
 
+Diagram: decision tree for choosing the backup, disaster recovery or migration service from what you need to protect or migrate.
+{: .diagram-caption}
+
 ---
 
 ## 🃏 Flash Card — One-Line Definitions

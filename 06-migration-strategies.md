@@ -41,6 +41,9 @@ flowchart LR
     WL --> R8["🛒 Replace\nSwitch to SaaS product"]
 ```
 
+Diagram: the strategies a workload can follow: retire, retain, rehost, replatform, refactor, rearchitect, rebuild or replace.
+{: .diagram-caption}
+
 ### Detailed Strategy Reference
 
 | Strategy | Also Called | What changes | Azure Example | Effort |
@@ -150,6 +153,9 @@ flowchart TD
     SQLMI -->|No| SQLDB["Azure SQL Database\nTool: DMS (offline)"]
 ```
 
+Diagram: SQL Server migration decision tree, choosing SQL Server on an Azure VM, Azure SQL Managed Instance or Azure SQL Database, with the migration tool for each.
+{: .diagram-caption}
+
 ---
 
 ## Unstructured Data Migration
@@ -178,6 +184,9 @@ flowchart TD
     SIZE -->|"Yes (TB–PB, SMB/NFS/S3)"| SM["Azure Storage Mover"]
     SIZE -->|"No (< 1 TB, scripted)"| AZC["AzCopy"]
 ```
+
+Diagram: unstructured data decision tree, choosing Azure Data Box, Azure File Sync, Azure Storage Mover or AzCopy by bandwidth, hybrid needs and size.
+{: .diagram-caption}
 
 > ⚠️ **Exam Caveat — Storage Mover vs File Sync:** **Azure Storage Mover** is a **migration** service: move the data, cut over, and retire the source. **Azure File Sync** is a **hybrid sync and tiering** service. Choose it when users must keep working against an on-premises Windows file server, or when you want a local cache after the migration.
 
