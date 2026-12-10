@@ -50,6 +50,9 @@ flowchart LR
     RECPLAN -->|Test / Planned / Unplanned Failover| RVM
 ```
 
+Diagram: Site Recovery replicates VMs, physical servers, VMware and Hyper-V through the replication appliance to a vault in the secondary region, where a recovery plan fails over the replicated VMs.
+{: .diagram-caption}
+
 ---
 
 ## Supported Scenarios

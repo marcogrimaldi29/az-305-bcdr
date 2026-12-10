@@ -67,6 +67,9 @@ flowchart TD
     Sources --> Agents --> Vaults --> BC
 ```
 
+Diagram: protected workloads go through the backup agents into a Recovery Services vault or a Backup vault, which the Business Continuity Center monitors and governs.
+{: .diagram-caption}
+
 > ⚠️ **Exam Caveat — Azure SQL Database isn't backed up by Azure Backup:** Azure SQL Database and SQL Managed Instance have **built-in automated backups** (see [Database Backup](#database-backup)). Azure Backup protects **SQL Server running inside an Azure VM**.
 
 ---

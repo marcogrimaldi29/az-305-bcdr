@@ -56,6 +56,9 @@ flowchart TD
     OnPrem --> HUB --> Azure
 ```
 
+Diagram: the Azure Migrate hub moves on-premises servers, SQL Server and web apps to Azure VMs, Azure VMware Solution, Azure SQL, App Service or AKS.
+{: .diagram-caption}
+
 ---
 
 ## Azure Migrate Appliance
@@ -140,6 +143,9 @@ flowchart LR
     CLEAN["6. Decommission\n(Remove source VMs)"]
     DISC --> ASSESS --> REP --> TEST --> CUT --> CLEAN
 ```
+
+Diagram: the six migration steps, from discover and assess through replicate, test migration and cutover to decommission.
+{: .diagram-caption}
 
 > ⚠️ **Exam Caveat — Test Migration Before Cutover:** The **Test Migration** step starts the migrated VMs in an isolated VNet while the source machines keep running. That lets you validate before the real cutover. The exam expects this best-practice step in migration plans.
 

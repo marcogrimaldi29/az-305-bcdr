@@ -63,6 +63,9 @@ flowchart LR
     WE --- AZ_WE
 ```
 
+Diagram: West Europe and North Europe form a region pair with paired replication, and West Europe also has three Availability Zones.
+{: .diagram-caption}
+
 ### Region Pair Properties
 
 | Property | Detail |

@@ -53,6 +53,7 @@ Every report fits one of the six types in the issue template:
 - **The text as the notes have it**, quoted, so it can be found even if the page has moved on
 - **An official source** for any content change — Microsoft Learn is best. For a number such as an SLA, a retention period or a limit, link the page that states it. A report without a source may take longer, because every change has to be checked against the documentation before it goes in
 - **For bugs and device issues:** the steps to reproduce it, what you expected and what happened instead, the device, operating system and browser, and a screenshot if it shows the problem
+- **For an accessibility barrier:** what got in the way, and any assistive technology you use, with "Accessibility:" at the start of the title. You never need to share anything about your own functional diversity. The [accessibility statement](https://github.com/marcogrimaldi29/az-305-bcdr/blob/main/.github/ACCESSIBILITY.md) has the details
 - **Your proposed wording**, if you have it. With pull requests turned off, this is the closest thing to suggesting an edit directly
 
 ## 🚫 Out of Scope
@@ -66,7 +67,7 @@ To keep the notes accurate and the issue tracker useful, please don't open issue
 - **Other AZ-305 topics.** This deep dive covers high availability, BCDR and migration only. For a mistake in the [AZ-305 Study Notes](https://github.com/marcogrimaldi29/az-305-study-notes) or one of the other deep dives, open the issue on that repo instead.
 - **Unofficial sources.** Practice-test sites, exam dump sites and AI chat answers aren't accepted as the source for a content change.
 - **Promotion.** Links to courses, products or services, affiliate links and paid placements won't be added.
-- **Security vulnerabilities.** Please [report these privately](https://github.com/marcogrimaldi29/az-305-bcdr/security/advisories/new), as described in the [security policy](SECURITY.md), not in a public issue.
+- **Security vulnerabilities.** Please [report these privately](https://github.com/marcogrimaldi29/az-305-bcdr/security/advisories/new), as described in the [security policy](https://github.com/marcogrimaldi29/az-305-bcdr/blob/main/.github/SECURITY.md), not in a public issue.
 
 ## 🔄 What Happens Next
 
@@ -78,11 +79,11 @@ To keep the notes accurate and the issue tracker useful, please don't open issue
 
 ## 🤝 Code of Conduct
 
-By opening, commenting on or reacting to issues here, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Comments that are abusive, spam or share live exam content may be hidden, edited or locked.
+By opening, commenting on or reacting to issues here, you agree to follow the [Code of Conduct](https://github.com/marcogrimaldi29/az-305-bcdr/blob/main/.github/CODE_OF_CONDUCT.md). Comments that are abusive, spam or share live exam content may be hidden, edited or locked.
 
 ## 🔒 Security
 
-Found a security problem with the site or this repo? Please don't report it in a public issue. Use [Report a vulnerability](https://github.com/marcogrimaldi29/az-305-bcdr/security/advisories/new) instead, so only you and I can see it. The [security policy](SECURITY.md) has the details.
+Found a security problem with the site or this repo? Please don't report it in a public issue. Use [Report a vulnerability](https://github.com/marcogrimaldi29/az-305-bcdr/security/advisories/new) instead, so only you and I can see it. The [security policy](https://github.com/marcogrimaldi29/az-305-bcdr/blob/main/.github/SECURITY.md) has the details.
 
 ---
 

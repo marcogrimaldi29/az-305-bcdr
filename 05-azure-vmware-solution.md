@@ -63,6 +63,9 @@ flowchart LR
     AVS <--> Azure
 ```
 
+Diagram: on-premises VMware connects to an Azure VMware Solution private cloud through HCX and through ExpressRoute, Global Reach or VPN, and the private cloud uses Azure native services.
+{: .diagram-caption}
+
 ---
 
 ## Core Components
