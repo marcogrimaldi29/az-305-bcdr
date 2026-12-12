@@ -13,6 +13,8 @@ mermaid: true
 **Eliminating single points of failure — regions, zones, redundancy patterns, and SLA composition**
 {: .fs-5 .fw-300 }
 
+[← Back to Home](/az-305-bcdr/){: .back-to-home }
+
 ---
 
 ## Table of Contents

@@ -13,6 +13,8 @@ mermaid: true
 **Migration strategies, the Cloud Adoption Framework, Landing Zones, and tool selection for servers, databases, and unstructured data**
 {: .fs-5 .fw-300 }
 
+[← Back to Home](/az-305-bcdr/){: .back-to-home }
+
 ---
 
 ## Table of Contents

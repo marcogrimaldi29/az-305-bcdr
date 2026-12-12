@@ -13,6 +13,8 @@ mermaid: true
 **Run VMware workloads natively on Azure — lift-and-shift without refactoring**
 {: .fs-5 .fw-300 }
 
+[← Back to Home](/az-305-bcdr/){: .back-to-home }
+
 ---
 
 ## Table of Contents

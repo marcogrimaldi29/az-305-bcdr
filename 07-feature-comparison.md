@@ -13,6 +13,8 @@ mermaid: true
 **Side-by-side reference for HA, BCDR, and migration scenario questions**
 {: .fs-5 .fw-300 }
 
+[← Back to Home](/az-305-bcdr/){: .back-to-home }
+
 ---
 
 ## Table of Contents
