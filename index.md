@@ -15,8 +15,8 @@ mermaid: true
 
 [![marcogrimaldi29.com](https://img.shields.io/badge/Blog-marcogrimaldi29.com-blue?logo=rss)](https://marcogrimaldi29.com)
 
-[Start Studying →](/az-305-bcdr/01-high-availability/){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
-[View on GitHub](https://github.com/marcogrimaldi29/az-305-bcdr){: .btn .fs-5 .mb-4 .mb-md-0 }
+[Start Studying →](/az-305-bcdr/01-high-availability/){: .btn .home-btn .home-btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[View on GitHub](https://github.com/marcogrimaldi29/az-305-bcdr){: .btn .home-btn .fs-5 .mb-4 .mb-md-0 }
 
 > - 🎯 **Purpose:** Deep-dive study notes covering High Availability, Backup, Disaster Recovery, and Migration for the **AZ-305: Designing Microsoft Azure Infrastructure Solutions** exam — including Azure VMware Solution for hybrid migration scenarios.
 > - 📅 **Version:** 2026: aligned with the [AZ-305 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305) (skills measured as of **April 17, 2026**)
@@ -28,16 +28,16 @@ mermaid: true
 
 ## 🗺 What's in This Repository?
 
-| File | Coverage |
-|------|----------|
-| [🏗️ 01 — High Availability Design](01-high-availability.md) | HA vs DR, region pairs, AZs, SLA composition, load balancing, global routing, HA for compute, relational data (Azure SQL, MI, SQL on VM), and semi-structured/unstructured data (Storage redundancy, Cosmos DB) |
-| [💾 02 — Azure Backup](02-azure-backup.md) | Recovery Services Vault, Backup Vault, agents, policies, backup for compute, databases, and unstructured data, soft delete, immutable vault, cross-region restore, Business Continuity Center |
-| [🔄 03 — Azure Site Recovery](03-azure-site-recovery.md) | Replication scenarios (incl. zone-to-zone), modernized VMware/physical architecture, Recovery Plans, RTO/RPO, test failover |
-| [🔭 04 — Azure Migrate](04-azure-migrate.md) | Migrate Hub, discovery & assessment, appliance, agentless dependency analysis, server migration, database migration (DMS, MI link, SSMA) |
-| [🌿 05 — Azure VMware Solution](05-azure-vmware-solution.md) | AVS SDDC, Gen 1 vs Gen 2, HCX, connectivity, SKUs, stretched clusters, integration |
-| [🗺️ 06 — Migration Strategies](06-migration-strategies.md) | Migration strategies (the Rs), Cloud Adoption Framework, Landing Zones, tool selection per workload, unstructured data migration |
-| [📊 07 — Feature Comparison](07-feature-comparison.md) | HA vs DR, Backup vs ASR, migration tools, RTO/RPO spectrum |
-| [🎯 08 — Exam Caveats & Cheatsheet](08-exam-caveats-cheatsheet.md) | Decision trees, exam traps, must-memorise numbers, final checklist |
+| File | Coverage | Open |
+|------|----------|------|
+| [🏗️ 01 — High Availability Design](01-high-availability.md) | HA vs DR, region pairs, AZs, SLA composition, load balancing, global routing, HA for compute, relational data (Azure SQL, MI, SQL on VM), and semi-structured/unstructured data (Storage redundancy, Cosmos DB) | [Read →](01-high-availability.md){: .btn .home-btn aria-label="Read 01 — High Availability Design" } |
+| [💾 02 — Azure Backup](02-azure-backup.md) | Recovery Services Vault, Backup Vault, agents, policies, backup for compute, databases, and unstructured data, soft delete, immutable vault, cross-region restore, Business Continuity Center | [Read →](02-azure-backup.md){: .btn .home-btn aria-label="Read 02 — Azure Backup" } |
+| [🔄 03 — Azure Site Recovery](03-azure-site-recovery.md) | Replication scenarios (incl. zone-to-zone), modernized VMware/physical architecture, Recovery Plans, RTO/RPO, test failover | [Read →](03-azure-site-recovery.md){: .btn .home-btn aria-label="Read 03 — Azure Site Recovery" } |
+| [🔭 04 — Azure Migrate](04-azure-migrate.md) | Migrate Hub, discovery & assessment, appliance, agentless dependency analysis, server migration, database migration (DMS, MI link, SSMA) | [Read →](04-azure-migrate.md){: .btn .home-btn aria-label="Read 04 — Azure Migrate" } |
+| [🌿 05 — Azure VMware Solution](05-azure-vmware-solution.md) | AVS SDDC, Gen 1 vs Gen 2, HCX, connectivity, SKUs, stretched clusters, integration | [Read →](05-azure-vmware-solution.md){: .btn .home-btn aria-label="Read 05 — Azure VMware Solution" } |
+| [🗺️ 06 — Migration Strategies](06-migration-strategies.md) | Migration strategies (the Rs), Cloud Adoption Framework, Landing Zones, tool selection per workload, unstructured data migration | [Read →](06-migration-strategies.md){: .btn .home-btn aria-label="Read 06 — Migration Strategies" } |
+| [📊 07 — Feature Comparison](07-feature-comparison.md) | HA vs DR, Backup vs ASR, migration tools, RTO/RPO spectrum | [Read →](07-feature-comparison.md){: .btn .home-btn aria-label="Read 07 — Feature Comparison" } |
+| [🎯 08 — Exam Caveats & Cheatsheet](08-exam-caveats-cheatsheet.md) | Decision trees, exam traps, must-memorise numbers, final checklist | [Read →](08-exam-caveats-cheatsheet.md){: .btn .home-btn aria-label="Read 08 — Exam Caveats & Cheatsheet" } |
 
 ---
 
@@ -82,6 +82,6 @@ This site uses **[Umami](https://umami.is/)** for privacy-friendly analytics.
 
 The **[Just the Docs](https://github.com/just-the-docs/just-the-docs)** theme is used for a clean, documentation-style layout. Licensed under [MIT](https://opensource.org/license/MIT).
 
-Created with the help of AI. Model used: **[Claude Sonnet 4.6](https://www.anthropic.com/news/claude-sonnet-4-6)**. The content has been reviewed and edited by the author for accuracy and clarity, but may contain errors. Always verify against the latest [Microsoft documentation](https://learn.microsoft.com/en-us/azure/).
+Created with the help of AI. Models used: several versions of **[Claude Sonnet](https://www.anthropic.com/claude/sonnet)** and **[Claude Opus](https://www.anthropic.com/claude/opus)**. The content has been reviewed and edited by the author for accuracy and clarity, but may contain errors. Always verify against the latest [Microsoft documentation](https://learn.microsoft.com/en-us/azure/).
 
 > *Not affiliated with or endorsed by Microsoft.*

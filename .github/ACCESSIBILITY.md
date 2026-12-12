@@ -15,7 +15,7 @@ I want everyone preparing for AZ-305 to be able to read and get around this deep
 - **Images and diagrams:** the site logo has alt text. Each of the 11 Mermaid diagrams has a caption under it that sums up what it shows, and a screen reader announces that caption as the diagram's name. If JavaScript is off, you see the diagram's text definition instead.
 - **Colour and contrast:** all text, including code highlighting, search results and diagram labels, meets the WCAG AA contrast ratio of 4.5:1 in the site's single dark theme. The lines and arrows in diagrams meet 3:1. Links in running text are underlined, so colour is never the only signal.
 - **Zoom and small screens:** the layout reflows down to 320 pixels wide (the equivalent of 400% zoom) without the page scrolling sideways, and the sidebar folds into a menu.
-- **Print:** printing leaves out the sidebar, header, footer and previous/next links, so only the notes print.
+- **Print:** printing leaves out the sidebar, header, footer, **Back to Home** button and previous/next links, so only the notes print.
 
 ## 🔍 Latest Check
 

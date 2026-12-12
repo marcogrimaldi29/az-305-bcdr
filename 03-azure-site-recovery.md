@@ -13,6 +13,8 @@ mermaid: true
 **Disaster recovery as a service — replicate, failover, and failback Azure and on-premises workloads**
 {: .fs-5 .fw-300 }
 
+[← Back to Home](/az-305-bcdr/){: .back-to-home }
+
 ---
 
 ## Table of Contents
